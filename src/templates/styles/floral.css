@@ -1,0 +1,73 @@
+/* FLORAL — soft botanical palette, CSS-drawn corner blooms, no image needed */
+.style-floral {
+  background: linear-gradient(180deg, #fef6ef 0%, #fbeee4 100%);
+  font-family: 'CardBody', Georgia, serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px;
+}
+
+/* Corner blooms drawn with radial gradients — no external assets required */
+.style-floral::before,
+.style-floral::after {
+  content: '';
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  background:
+    radial-gradient(circle at 30% 30%, #f4a6b7 0%, transparent 60%),
+    radial-gradient(circle at 60% 20%, #e8879f 0%, transparent 55%),
+    radial-gradient(circle at 40% 65%, #f7c9a6 0%, transparent 55%),
+    radial-gradient(circle at 70% 60%, #cfe0b8 0%, transparent 60%);
+  opacity: 0.85;
+}
+.style-floral::before { top: -140px; left: -140px; }
+.style-floral::after { bottom: -140px; right: -140px; transform: rotate(180deg); }
+
+.style-floral .badge {
+  font-size: 70px;
+  margin-bottom: 20px;
+  z-index: 2;
+}
+
+.style-floral .content {
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.55);
+  padding: 56px 64px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.style-floral .title {
+  font-family: 'CardScript', 'Bradley Hand', cursive;
+  font-size: 46px;
+  color: #b5657e;
+  margin-bottom: 20px;
+}
+
+.style-floral .name {
+  font-family: 'CardDisplay', Georgia, serif;
+  font-size: 56px;
+  font-style: italic;
+  color: #4a3b3d;
+  margin-bottom: 22px;
+}
+
+.style-floral .message {
+  font-size: 27px;
+  line-height: 1.6;
+  color: #5c4a4c;
+  max-width: 700px;
+}
+
+.style-floral .footer {
+  position: absolute;
+  bottom: 50px;
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: rgba(181, 101, 126, 0.4);
+  z-index: 2;
+}

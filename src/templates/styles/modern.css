@@ -1,0 +1,80 @@
+/* MODERN — asymmetric color-blocked layout, bold condensed type */
+.style-modern {
+  background: #f2f2f0;
+  font-family: 'CardBody', 'Trebuchet MS', Arial, sans-serif;
+  overflow: hidden;
+}
+
+.style-modern::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 46%;
+  height: 100%;
+  background: #ff4d4d;
+  clip-path: polygon(35% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.style-modern::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 30%;
+  height: 22%;
+  background: #1a1a1a;
+}
+
+.style-modern .badge {
+  position: absolute;
+  top: 70px;
+  left: 70px;
+  width: auto;
+  background: none;
+  font-size: 60px;
+  z-index: 3;
+}
+
+.style-modern .content {
+  position: absolute;
+  left: 70px;
+  bottom: 260px;
+  width: 60%;
+  z-index: 3;
+  text-align: left;
+}
+
+.style-modern .title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ff4d4d;
+  margin-bottom: 22px;
+}
+
+.style-modern .name {
+  font-size: 68px;
+  font-weight: 800;
+  color: #1a1a1a;
+  line-height: 1.05;
+  margin-bottom: 26px;
+  text-transform: uppercase;
+}
+
+.style-modern .message {
+  font-size: 26px;
+  line-height: 1.55;
+  color: #3a3a3a;
+  font-weight: 400;
+}
+
+.style-modern .footer {
+  position: absolute;
+  bottom: 46px;
+  left: 70px;
+  z-index: 3;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: rgba(242, 242, 240, 0.4);
+}

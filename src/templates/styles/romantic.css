@@ -1,0 +1,73 @@
+/* ROMANTIC — blush watercolor blobs, heart badge, flowing script */
+.style-romantic {
+  background: linear-gradient(160deg, #fff0f3 0%, #ffe3ea 50%, #ffd6e2 100%);
+  font-family: 'CardBody', Georgia, serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 90px;
+}
+
+.style-romantic::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 380px; height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 182, 193, 0.55), transparent 70%);
+}
+.style-romantic::after {
+  content: '';
+  position: absolute;
+  bottom: -120px; left: -120px;
+  width: 420px; height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 154, 176, 0.45), transparent 70%);
+}
+
+.style-romantic .badge {
+  position: relative;
+  width: 140px;
+  height: 126px;
+  margin-bottom: 26px;
+  font-size: 64px;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.style-romantic .content { z-index: 2; }
+
+.style-romantic .title {
+  font-family: 'CardScript', 'Segoe Script', cursive;
+  font-size: 52px;
+  color: #d1547a;
+  margin-bottom: 22px;
+}
+
+.style-romantic .name {
+  font-size: 58px;
+  font-weight: 600;
+  color: #7a3b4c;
+  margin-bottom: 24px;
+}
+
+.style-romantic .message {
+  font-size: 28px;
+  line-height: 1.65;
+  color: #8a5566;
+  max-width: 720px;
+}
+
+.style-romantic .footer {
+  position: absolute;
+  bottom: 56px;
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: rgba(201, 138, 157, 0.4);
+  z-index: 2;
+}

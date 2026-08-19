@@ -1,0 +1,61 @@
+/* ELEGANT — black canvas, hairline gold frame, quiet centered serif */
+.style-elegant {
+  background: #0e0e0e;
+  font-family: 'CardBody', Georgia, serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #eae4d6;
+}
+
+.style-elegant::before {
+  content: '';
+  position: absolute;
+  inset: 44px;
+  border: 1px solid #b8a165;
+  pointer-events: none;
+}
+
+.style-elegant .badge {
+  font-size: 54px;
+  margin-bottom: 30px;
+  filter: grayscale(0.2) sepia(0.3);
+}
+
+.style-elegant .content { padding: 0 100px; }
+
+.style-elegant .title {
+  font-size: 20px;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  color: #b8a165;
+  margin-bottom: 30px;
+}
+
+.style-elegant .title::before,
+.style-elegant .title::after { content: '◆'; margin: 0 18px; font-size: 12px; }
+
+.style-elegant .name {
+  font-size: 64px;
+  font-weight: 400;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+.style-elegant .message {
+  font-size: 26px;
+  font-style: italic;
+  line-height: 1.7;
+  color: #cfc6ae;
+}
+
+.style-elegant .footer {
+  position: absolute;
+  bottom: 70px;
+  font-size: 14px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(184, 161, 101, 0.35);
+}

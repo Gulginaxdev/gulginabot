@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: {{CARD_WIDTH}}px;
+    height: {{CARD_HEIGHT}}px;
+    overflow: hidden;
+  }
+  .card {
+    position: relative;
+    width: {{CARD_WIDTH}}px;
+    height: {{CARD_HEIGHT}}px;
+  }
+  .card-bg-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Style-specific rules injected below */
+  {{STYLE_CSS}}
+
+  /* Applied only when a custom Pinterest background photo is present.
+     Photos have unpredictable colors, so we float a readable glass
+     panel over them instead of trusting each style's own text colors. */
+  {{PHOTO_OVERRIDE_CSS}}
+</style>
+</head>
+<body>
+  <div class="card style-{{STYLE_ID}} {{PHOTO_CLASS}}">
+    {{BACKGROUND_IMAGE_TAG}}
+    <div class="badge">{{EVENT_EMOJI}}</div>
+    <div class="content">
+      <div class="title">{{EVENT_TITLE}}</div>
+      <div class="name" style="font-size: {{NAME_FONT_SIZE}}px">{{NAME}}</div>
+      <div class="message" style="font-size: {{MESSAGE_FONT_SIZE}}px">{{MESSAGE}}</div>
+    </div>
+    <div class="footer">{{FOOTER_TEXT}}</div>
+  </div>
+</body>
+</html>

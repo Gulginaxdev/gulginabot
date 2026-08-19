@@ -1,0 +1,80 @@
+/* LUXURY — deep emerald, gold foil stripes, ornate double border */
+.style-luxury {
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(212, 175, 55, 0.06) 0px,
+      rgba(212, 175, 55, 0.06) 2px,
+      transparent 2px,
+      transparent 40px
+    ),
+    linear-gradient(160deg, #0b2e2a 0%, #123a35 55%, #0b2e2a 100%);
+  font-family: 'CardBody', Georgia, serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #f3e6c1;
+}
+
+.style-luxury::before {
+  content: '';
+  position: absolute;
+  inset: 36px;
+  border: 2px solid #d4af37;
+}
+.style-luxury::after {
+  content: '';
+  position: absolute;
+  inset: 48px;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+}
+
+.style-luxury .badge {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 2px solid #d4af37;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  margin-bottom: 34px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.15), transparent 70%);
+}
+
+.style-luxury .content { padding: 0 90px; }
+
+.style-luxury .title {
+  font-size: 22px;
+  letter-spacing: 7px;
+  text-transform: uppercase;
+  color: #d4af37;
+  margin-bottom: 28px;
+}
+
+.style-luxury .name {
+  font-family: 'CardDisplay', Georgia, serif;
+  font-size: 60px;
+  margin-bottom: 28px;
+  background: linear-gradient(90deg, #d4af37, #f6e7a8, #d4af37);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.style-luxury .message {
+  font-size: 27px;
+  line-height: 1.65;
+  color: #e7dcb8;
+}
+
+.style-luxury .footer {
+  position: absolute;
+  bottom: 66px;
+  font-size: 14px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(212, 175, 55, 0.35);
+}

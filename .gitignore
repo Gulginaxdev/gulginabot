@@ -1,0 +1,8 @@
+node_modules/
+.env
+generated/*.png
+!generated/.gitkeep
+src/data/users.json
+src/data/statistics.json
+*.log
+.DS_Store

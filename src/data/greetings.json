@@ -1,0 +1,38 @@
+{
+  "birthday": [
+    "Tug'ilgan kuningiz muborak! Baxt hamrohingiz bo'lsin.",
+    "Yoshingiz qutlug' bo'lsin, orzularingiz ushalsin!"
+  ],
+  "wedding": [
+    "Nikohingiz muborak! Baxtli oila quring.",
+    "Ikki qalb birlashgan kun muborak bo'lsin!"
+  ],
+  "ramadan": [
+    "Ramazon hayit muborak! Duolaringiz ijobat bo'lsin.",
+    "Bu muborak kunlar barakali o'tsin!"
+  ],
+  "qurbon": [
+    "Qurbon hayit muborak bo'lsin!",
+    "Dasturxonga baraka, yurtga tinchlik tilaymiz."
+  ],
+  "newyear": [
+    "Yangi yilingiz muborak, omad hamrohingiz bo'lsin!",
+    "Yangi yilda barcha orzular ushalsin!"
+  ],
+  "march8": [
+    "8-mart bayramingiz muborak! Bahor kabi go'zal bo'ling.",
+    "Baxtingiz cheksiz, tabassumingiz doim yuzingizda bo'lsin!"
+  ],
+  "graduation": [
+    "Bitiruvingiz muborak! Kelajagingiz porloq bo'lsin.",
+    "Yangi bosqich muborak bo'lsin!"
+  ],
+  "newbaby": [
+    "Chaqalog'ingiz muborak! Umri uzun, baxti ulkan bo'lsin.",
+    "Oilangizga yangi mehmon xush kelibsiz!"
+  ],
+  "anniversary": [
+    "Yubileyingiz muborak bo'lsin!",
+    "Kelgusi yillar ham baxtli o'tsin!"
+  ]
+}

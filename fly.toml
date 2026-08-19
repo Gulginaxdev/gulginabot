@@ -1,0 +1,20 @@
+# fly.io configuration for Gulgina's Bot
+# Deploy: fly launch (first time) then fly deploy
+app = "gulginas-bot"           # change to a unique name if taken
+primary_region = "waw"         # Warsaw — closest low-latency region to Uzbekistan among Fly's free-tier options; change if you prefer another
+
+[build]
+
+[env]
+  PORT = "3000"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = false   # keep the bot alive — do not sleep
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
