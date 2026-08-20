@@ -28,6 +28,19 @@ if (!BOT_TOKEN) {
 
 const bot = new Telegraf(BOT_TOKEN);
 
+// Safety net: a failure deep inside a library (e.g. Chromium/puppeteer
+// crashing while rendering a card) can throw outside any try/catch we
+// control and would otherwise kill the whole process — taking the bot
+// offline for everyone until Render restarts it. Log and keep running
+// instead of crashing.
+process.on('unhandledRejection', (err) => {
+  console.error('Unhandled promise rejection (bot keeps running):', err);
+});
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught exception (bot keeps running):', err);
+});
+
+
 // Commands
 bot.start(startHandler);
 bot.command('about', aboutHandler);

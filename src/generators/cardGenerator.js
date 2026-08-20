@@ -161,7 +161,17 @@ async function generateCard({ eventId, styleId, name, message, userId }) {
   const outputPath = path.join(OUTPUT_DIR, `card_${userId}_${Date.now()}.png`);
 
   const puppeteerArgs = {
-    args: ['--no-sandbox', '--disable-setuid-sandbox']
+    args: [
+      '--no-sandbox',
+      '--disable-setuid-sandbox',
+      // Docker containers give Chromium a tiny /dev/shm by default, which
+      // crashes the renderer on startup — this is the #1 cause of
+      // "Unable to get browser page" errors when running in Docker.
+      '--disable-dev-shm-usage',
+      '--disable-gpu',
+      '--single-process',
+      '--no-zygote'
+    ]
   };
   // On servers where Chromium is installed via apt (see Dockerfile) rather
   // than downloaded by Puppeteer itself, point at the system binary.
