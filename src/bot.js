@@ -100,5 +100,5 @@ main().catch((err) => {
   process.exit(1);
 });
 
-process.once('SIGINT', () => bot.stop('SIGINT'));
-process.once('SIGTERM', () => bot.stop('SIGTERM'));
+process.once('SIGINT', () => { bot.stop('SIGINT'); require('./generators/cardGenerator').closeBrowser(); });
+process.once('SIGTERM', () => { bot.stop('SIGTERM'); require('./generators/cardGenerator').closeBrowser(); });

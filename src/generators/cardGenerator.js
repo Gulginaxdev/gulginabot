@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const nodeHtmlToImage = require('node-html-to-image');
+const puppeteer = require('puppeteer-core');
 const { escapeHtml, findCustomBackground } = require('../utils/helpers');
 const { getEventById, getStyleById, CARD_WIDTH, CARD_HEIGHT } = require('../utils/constants');
 
@@ -11,6 +11,59 @@ const FONTS_DIR = path.join(__dirname, '..', '..', 'assets', 'fonts');
 const OUTPUT_DIR = path.join(__dirname, '..', '..', 'generated');
 
 const BASE_HTML = fs.readFileSync(path.join(TEMPLATES_DIR, 'card.html'), 'utf-8');
+
+// --- Shared browser instance ---
+// Launching Chromium from scratch is slow and memory-heavy (this is what was
+// causing 90s timeouts on Render's free 512MB instances). Instead we launch
+// ONE browser when the app starts and reuse it for every card — only a
+// lightweight tab (page) is opened/closed per request.
+let browserPromise = null;
+
+function launchBrowser() {
+  const args = [
+    '--no-sandbox',
+    '--disable-setuid-sandbox',
+    '--disable-dev-shm-usage', // tiny /dev/shm in Docker crashes the renderer otherwise
+    '--disable-gpu',
+    '--no-zygote',
+    '--disable-extensions',
+    '--disable-background-networking'
+  ];
+  const launchOpts = { headless: true, args };
+  if (process.env.PUPPETEER_EXECUTABLE_PATH) {
+    launchOpts.executablePath = process.env.PUPPETEER_EXECUTABLE_PATH;
+  }
+  return puppeteer.launch(launchOpts);
+}
+
+async function getBrowser() {
+  if (!browserPromise) {
+    browserPromise = launchBrowser().catch((err) => {
+      browserPromise = null; // allow retrying on the next request instead of staying broken forever
+      throw err;
+    });
+  }
+  const browser = await browserPromise;
+  // If the browser process died (e.g. OOM-killed) since we launched it,
+  // throw away the stale reference so the next call launches a fresh one.
+  if (!browser.isConnected()) {
+    browserPromise = null;
+    return getBrowser();
+  }
+  return browser;
+}
+
+// Closes the shared browser cleanly on shutdown.
+async function closeBrowser() {
+  if (browserPromise) {
+    try {
+      const browser = await browserPromise;
+      await browser.close();
+    } catch (_) { /* already gone */ }
+    browserPromise = null;
+  }
+}
+
 
 // Base .name / .message font sizes as defined in each style's own CSS file —
 // kept in sync manually since we compute inline overrides in JS.
@@ -160,34 +213,17 @@ async function generateCard({ eventId, styleId, name, message, userId }) {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
   const outputPath = path.join(OUTPUT_DIR, `card_${userId}_${Date.now()}.png`);
 
-  const puppeteerArgs = {
-    args: [
-      '--no-sandbox',
-      '--disable-setuid-sandbox',
-      // Docker containers give Chromium a tiny /dev/shm by default, which
-      // crashes the renderer on startup — this is the #1 cause of
-      // "Unable to get browser page" errors when running in Docker.
-      '--disable-dev-shm-usage',
-      '--disable-gpu',
-      '--single-process',
-      '--no-zygote'
-    ]
-  };
-  // On servers where Chromium is installed via apt (see Dockerfile) rather
-  // than downloaded by Puppeteer itself, point at the system binary.
-  if (process.env.PUPPETEER_EXECUTABLE_PATH) {
-    puppeteerArgs.executablePath = process.env.PUPPETEER_EXECUTABLE_PATH;
+  const browser = await getBrowser();
+  const page = await browser.newPage();
+  try {
+    await page.setViewport({ width: CARD_WIDTH, height: CARD_HEIGHT });
+    await page.setContent(html, { waitUntil: 'networkidle0', timeout: 20000 });
+    await page.screenshot({ path: outputPath, type: 'png' });
+  } finally {
+    await page.close().catch(() => {});
   }
-
-  await nodeHtmlToImage({
-    output: outputPath,
-    html,
-    quality: 100,
-    type: 'png',
-    puppeteerArgs
-  });
 
   return outputPath;
 }
 
-module.exports = { generateCard };
+module.exports = { generateCard, closeBrowser };
